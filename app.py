@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score
+from sklearn.metrics import confusion_matrix
 import matplotlib.pyplot as plt
 
 # ======================================================
@@ -35,6 +36,29 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 model = DecisionTreeClassifier(random_state=0, max_depth=4)
 model.fit(X_train, y_train)
+
+# print("=== X_train ===")
+# print(X_train)
+
+# print("\n=== y_train ===")
+# print(y_train)
+
+print("=== X_train (10 baris pertama, semua kolom) ===")
+pd.set_option('display.max_columns', None)
+print(X_train.head(10))
+
+print("=== y_train (10 baris pertama, semua kolom) ===")
+pd.set_option('display.max_columns', None)
+print(y_train.head(10))
+
+# Prediksi data uji
+y_pred = model.predict(X_test)
+
+# Buat confusion matrix
+cm = confusion_matrix(y_test, y_pred)
+
+print("=== Confusion Matrix ===")
+print(cm)
 
 # ======================================================
 # 4. Streamlit UI
